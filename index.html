@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARDEN® Official Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header sits on top of the big photo, in white text. -->
+  <header>
+    <a href="#" class="logo">CARDEN<sup>®</sup></a>
+    <nav class="center">
+      <a href="#shop">Items</a>
+      <a href="#about">About</a>
+    </nav>
+    <nav><a href="#shop">Shop</a></nav>
+  </header>
+
+  <!-- Full-screen photo. Put your own black & white photo at images/hero.jpg. -->
+  <section class="hero">
+    <div class="caption">
+      <p class="kicker">COLLECTION 001</p>
+      <h1>FW26<br>DEBUT COLLECTION</h1>
+      <a href="#shop" class="more">MORE</a>
+    </div>
+  </section>
+
+  <!-- Thin info rows. <details> opens/closes on click without any JavaScript. -->
+  <section class="info">
+    <details>
+      <summary><span class="label">INFORMATION</span>Shipping & delivery</summary>
+      <p>Orders ship within 3–5 business days. Edit this text with your real shipping details.</p>
+    </details>
+    <details>
+      <summary><span class="label">ATTENTION</span>Limited quantities</summary>
+      <p>Each drop is made in small runs. No restocks.</p>
+    </details>
+  </section>
+
+  <main id="shop">
+    <div class="release-head">
+      <h2>2026-DEC-18 Release</h2>
+      <span class="pill">Shop</span>
+    </div>
+    <!-- Shopify fills this box with your products, a cart, and checkout. -->
+    <div id="products"><p class="note">Products load here once the Shopify settings in index.html are filled in.</p></div>
+  </main>
+
+  <section id="about" class="info">
+    <details open>
+      <summary><span class="label">ABOUT</span>CARDEN</summary>
+      <p>CARDEN is a streetwear label. Write a few lines here about where the brand comes from and what it stands for.</p>
+    </details>
+  </section>
+
+  <footer>© 2026 CARDEN. All rights reserved.</footer>
+
+  <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+  <script>
+    // ---- Fill these 3 in from your Shopify admin (see README.md) ----
+    const SHOP_DOMAIN   = "your-store.myshopify.com";
+    const STOREFRONT_TOKEN = "PASTE_STOREFRONT_ACCESS_TOKEN";
+    const COLLECTION_ID = "PASTE_COLLECTION_ID";
+    // The token is meant to be public: it can only read products and make carts.
+
+    // Shopify draws products inside its own boxes, so their look is set here, not in style.css.
+    const font = { "font-family": "Helvetica, Arial, sans-serif" };
+    const pillButton = {
+      ...font, "background-color": "#121212", "border-radius": "999px", "font-size": "12px",
+      ":hover": { "background-color": "#555" }
+    };
+
+    if (!SHOP_DOMAIN.startsWith("your-store")) {
+      const client = ShopifyBuy.buildClient({ domain: SHOP_DOMAIN, storefrontAccessToken: STOREFRONT_TOKEN });
+      ShopifyBuy.UI.onReady(client).then(ui => {
+        document.getElementById("products").innerHTML = "";
+        // "collection" = show every product in that Shopify collection as a grid.
+        ui.createComponent("collection", {
+          id: COLLECTION_ID,
+          node: document.getElementById("products"),
+          options: {
+            product: {
+              buttonDestination: "cart",
+              contents: { description: false },
+              text: { button: "Add to cart" },
+              styles: {
+                // 3 products per row on wide screens, like WTAPS.
+                product: { "@media (min-width: 601px)": { "max-width": "calc(33.333% - 20px)", "margin-left": "20px", "margin-bottom": "50px" } },
+                img: { "background-color": "#f0f0f0" },
+                title: { ...font, "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
+                price: { ...font, "font-size": "11px", "color": "#121212" },
+                button: pillButton
+              }
+            },
+            cart: { popup: false, styles: { button: pillButton }, text: { title: "Cart", button: "Checkout" } },
+            toggle: { styles: { toggle: pillButton } }
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
