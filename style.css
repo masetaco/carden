@@ -11,6 +11,13 @@ header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: gr
 header nav { display: flex; gap: 1.5rem; justify-content: flex-end; }
 header nav.center { justify-content: center; }
 header a:hover { opacity: .6; }
+/* Pages without the big photo (product pages): header sits in normal flow, dark on white. */
+header.solid { position: static; color: var(--dark); border-bottom: 1px solid var(--line); }
+
+/* Product page */
+.product-page { max-width: 1200px; margin: 0 auto; }
+.back { display: inline-block; margin-bottom: 2rem; font-size: 11px; letter-spacing: .08em; }
+.back:hover { opacity: .6; }
 
 /* Full-screen black & white photo. The grey gradient shows until you add images/hero.jpg. */
 .hero { position: relative; height: 100vh; min-height: 520px; color: #fff;

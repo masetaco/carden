@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARDEN™ Official Website</title>
+  <link rel="icon" href="images/carden-icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- One page for every product: product.html?p=<handle> loads that product from Shopify. -->
+  <header class="solid">
+    <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
+    <nav class="center">
+      <a href="/#shop">Items</a>
+      <a href="/#about">About</a>
+    </nav>
+    <nav><a href="/#shop">Shop</a></nav>
+  </header>
+
+  <main class="product-page">
+    <a href="/#shop" class="back">← BACK TO SHOP</a>
+    <div id="product"><p class="note">Loading…</p></div>
+  </main>
+
+  <footer>© 2026 CARDEN. All rights reserved.</footer>
+
+  <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    const handle = new URLSearchParams(location.search).get("p");
+    const box = document.getElementById("product");
+
+    // Ask Shopify for the product first, so a wrong or old link shows a clear message instead of a blank page.
+    shopClient.product.fetchByHandle(handle || "").then(product => {
+      if (!product) {
+        box.innerHTML = '<p class="note">This product isn\'t available. <a href="/#shop">See everything in the shop →</a></p>';
+        return;
+      }
+      document.title = product.title + " — CARDEN™";
+      box.innerHTML = "";
+      shopUI.then(ui => ui.createComponent("product", {
+        handle,
+        node: box,
+        options: {
+          product: {
+            layout: "horizontal",          // photos on the left, details on the right
+            width: "100%",
+            buttonDestination: "cart",
+            contents: { img: false, imgWithCarousel: true, description: true },
+            text: { button: "Add to cart" },
+            styles: {
+              product: { "text-align": "left", "@media (min-width: 601px)": { "max-width": "100%", "margin-left": "0", "margin-bottom": "0" } },
+              title: { ...font, "font-size": "18px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
+              price: { ...font, "font-size": "15px", "color": "#121212" },
+              description: { ...font, "font-size": "13px", "line-height": "1.7", "color": "rgba(18,18,18,.75)" },
+              button: pillButton
+            }
+          },
+          ...cartOptions
+        }
+      }));
+    }).catch(() => {
+      box.innerHTML = '<p class="note">Couldn\'t reach the shop. Please refresh the page.</p>';
+    });
+  </script>
+</body>
+</html>

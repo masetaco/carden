@@ -45,7 +45,7 @@
       <span class="pill">Shop</span>
     </div>
     <!-- Shopify fills this box with your products, a cart, and checkout. -->
-    <div id="products"><p class="note">Products load here once the Shopify settings in index.html are filled in.</p></div>
+    <div id="products"><p class="note">Loading…</p></div>
   </main>
 
   <section id="about" class="info">
@@ -58,70 +58,43 @@
   <footer>© 2026 CARDEN. All rights reserved.</footer>
 
   <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+  <script src="shop.js"></script>
   <script>
-    // ---- Fill these 3 in from your Shopify admin (see README.md) ----
-    // Both come from Shopify's Buy Button channel; products must be published to Buy Button to show here.
-    const SHOP_DOMAIN   = "t0qbhh-0n.myshopify.com";
-    const STOREFRONT_TOKEN = "f8119398d112c7d30e5122280e4aed85";
-    const COLLECTION_ID = "334088700041"; // "Starter Pack" collection in Shopify (was FW26)
-    // The token is meant to be public: it can only read products and make carts.
+    shopUI.then(ui => {
+      document.getElementById("products").innerHTML = "";
 
-    // Shopify draws products inside its own boxes, so their look is set here, not in style.css.
-    const font = { "font-family": "Helvetica, Arial, sans-serif" };
-    const pillButton = {
-      ...font, "background-color": "#121212", "border-radius": "999px", "font-size": "12px",
-      ":hover": { "background-color": "#555" }
-    };
+      // Clicking a product's photo or name opens its own page: product.html?p=<the product's Shopify handle>.
+      function openProductPage(evt, target) {
+        const title = target.closest(".shopify-buy__product").querySelector(".shopify-buy__product__title").textContent;
+        // shortcut: finds the product by its title, so two products with the exact same name would clash; switch to the handle if that ever happens.
+        const product = ui.components.collection[0].products.find(p => p.model.title === title);
+        if (product) location.href = "product.html?p=" + encodeURIComponent(product.model.handle);
+      }
 
-    function viewProduct(evt, target) {
-      target.closest(".shopify-buy__product").querySelector(".shopify-buy__btn").click();
-    }
-
-    if (!SHOP_DOMAIN.startsWith("your-store")) {
-      const client = ShopifyBuy.buildClient({ domain: SHOP_DOMAIN, storefrontAccessToken: STOREFRONT_TOKEN });
-      ShopifyBuy.UI.onReady(client).then(ui => {
-        document.getElementById("products").innerHTML = "";
-        // "collection" = show every product in that Shopify collection as a grid.
-        ui.createComponent("collection", {
-          id: COLLECTION_ID,
-          node: document.getElementById("products"),
-          options: {
-            product: {
-              // Clicking anywhere on a product opens its full view (photos, description, sizes) in a popup.
-              buttonDestination: "modal",
-              // Clicking a product's photo or name presses its "View" button, so the whole card opens the popup.
-              DOMEvents: {
-                "click .shopify-buy__product-img-wrapper": viewProduct,
-                "click .shopify-buy__product__title": viewProduct
-              },
-              contents: { description: false, options: false },
-              text: { button: "View" },
-              styles: {
-                // 3 products per row on wide screens, like WTAPS.
-                product: { "@media (min-width: 601px)": { "max-width": "calc(33.333% - 20px)", "margin-left": "20px", "margin-bottom": "50px" } },
-                img: { "background-color": "#f0f0f0", "cursor": "pointer" },
-                title: { ...font, "cursor": "pointer", "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
-                price: { ...font, "font-size": "11px", "color": "#121212" },
-                button: pillButton
-              }
+      // "collection" = show every product in that Shopify collection as a grid.
+      ui.createComponent("collection", {
+        id: COLLECTION_ID,
+        node: document.getElementById("products"),
+        options: {
+          product: {
+            DOMEvents: {
+              "click .shopify-buy__product-img-wrapper": openProductPage,
+              "click .shopify-buy__product__title": openProductPage
             },
-            // The popup product view: photo carousel, description, options and Add to cart.
-            modalProduct: {
-              contents: { img: false, imgWithCarousel: true, description: true },
-              text: { button: "Add to cart" },
-              styles: {
-                title: { ...font, "text-transform": "uppercase", "color": "#121212" },
-                price: { ...font, "color": "#121212" },
-                description: { ...font, "font-size": "13px", "color": "rgba(18,18,18,.75)" },
-                button: pillButton
-              }
-            },
-            cart: { popup: false, styles: { button: pillButton }, text: { title: "Cart", button: "Checkout" } },
-            toggle: { styles: { toggle: pillButton } }
-          }
-        });
+            // Grid cards show only photo, name and price, like WTAPS; buying happens on the product page.
+            contents: { description: false, options: false, button: false },
+            styles: {
+              // 3 products per row on wide screens.
+              product: { "@media (min-width: 601px)": { "max-width": "calc(33.333% - 20px)", "margin-left": "20px", "margin-bottom": "50px" } },
+              img: { "background-color": "#f0f0f0", "cursor": "pointer" },
+              title: { ...font, "cursor": "pointer", "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
+              price: { ...font, "font-size": "11px", "color": "#121212" }
+            }
+          },
+          ...cartOptions
+        }
       });
-    }
+    });
   </script>
 </body>
 </html>

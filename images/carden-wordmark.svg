@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 541 100" fill="none" stroke="#121212" stroke-width="24" stroke-linejoin="miter">
+  <title>CARDEN</title>
+  <!-- Letters are thick lines; the clip trims every stroke flat at the top and bottom. -->
+  <clipPath id="cap"><rect width="541" height="100"/></clipPath>
+  <g clip-path="url(#cap)">
+    <path d="M70 23A34 38 0 1 0 70 77"/>                                   <!-- C -->
+    <g transform="translate(84)"><path d="M14 106L39 -6M74 106L49 -6M20 70H68" /></g>  <!-- A -->
+    <g transform="translate(180)"><path d="M12 -10V110M12 12H42A23 23 0 0 1 42 58H12M38 58L66 110"/></g>  <!-- R -->
+    <g transform="translate(268)"><path d="M12 -10V110M12 12H36A32 38 0 0 1 36 88H12"/></g>  <!-- D -->
+    <g transform="translate(358)"><path d="M66 12H12V88H66M12 50H60"/></g>  <!-- E -->
+    <g transform="translate(432)"><path d="M12 110V-10M70 -10V110M16 -6L66 106"/></g>  <!-- N -->
+  </g>
+  <!-- ™ (switch to ® only once the trademark is registered) -->
+  <g transform="translate(518 0)" stroke-width="2.6"><path d="M0 1.3H9M4.5 1.3V12M12 12V1.3L16.5 8L21 1.3V12"/></g>
+</svg>
