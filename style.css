@@ -50,9 +50,9 @@ footer { padding: 3rem 2.5rem; font-size: 11px; border-top: 1px solid var(--line
 
 /* Phones: tighter padding, info labels above the text. */
 @media (max-width: 600px) {
-  /* Phones: logo, then Catalog / About, then the cart, all on one row. */
-  header { padding: 1.2rem; grid-template-columns: auto 1fr auto; gap: 1rem; }
-  header nav { gap: .8rem; font-size: 12px; }
+  /* Phones: logo and cart on the top row, the menu links on a second row underneath. */
+  header { padding: 1.2rem; grid-template-columns: 1fr auto; row-gap: .9rem; }
+  header nav.center { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 1.2rem; }
   .logo img { height: 18px; }
   .caption { left: 1.2rem; }
   main { padding: 2rem 1.2rem; }
