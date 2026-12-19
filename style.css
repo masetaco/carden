@@ -7,8 +7,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Header floats over the photo: logo left, links centre, shop right. */
 header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1.5rem 2.5rem; color: #fff; }
-.logo { font-weight: 700; font-size: 1.5rem; letter-spacing: .02em; }
-.logo sup { font-size: .5em; font-weight: 400; }
+.logo img { display: block; height: 22px; }
 header nav { display: flex; gap: 1.5rem; justify-content: flex-end; }
 header nav.center { justify-content: center; }
 header a:hover { opacity: .6; }

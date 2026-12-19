@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <title>CARDEN</title>
+  <!-- The C from the wordmark, white on a black square: for the browser tab, Instagram, Shopify. -->
+  <rect width="140" height="140" fill="#121212"/>
+  <path transform="translate(30 20)" d="M70 23A34 38 0 1 0 70 77" fill="none" stroke="#ffffff" stroke-width="24"/>
+</svg>
