@@ -50,7 +50,10 @@
       name.textContent = product.title;
       const price = document.createElement("span");
       price.textContent = product.availableForSale ? money(product.variants[0].price) : "Sold Out";
-      a.append(img, name, price);
+      const photo = document.createElement("div"); // grey square behind the photo
+      photo.className = "photo";
+      photo.append(img);
+      a.append(photo, name, price);
       return a;
     }
 
