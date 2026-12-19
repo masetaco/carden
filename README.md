@@ -5,7 +5,9 @@ runs the cart and handles checkout and payments. The page asks Shopify for the p
 when someone opens it, so you add/edit clothes in Shopify and never touch code.
 
 Files:
-- `index.html` — the page itself (text, sections, and the Shopify connection at the bottom)
+- `index.html` — the home page (text, sections, and the shop grid)
+- `product.html` — one page for every product: `product.html?p=<handle>` loads that product from Shopify
+- `shop.js` — the Shopify connection (store domain, token, collection ID), shared by both pages
 - `style.css` — colours, fonts, spacing
 
 ## 1. Shopify side
@@ -15,7 +17,7 @@ Files:
 3. **Sales channels → Buy Button** (add it from the Shopify App Store if missing). Create a
    collection button once. In the code it gives you, copy `domain` (**SHOP_DOMAIN**) and
    `storefrontAccessToken` (**STOREFRONT_TOKEN**).
-4. Paste all three into the top of the `<script>` block at the bottom of `index.html`.
+4. Paste all three into the top of `shop.js`.
 
 ## 2. GitHub side
 1. Create a new public repo on github.com (e.g. `brand-site`) and upload these files
