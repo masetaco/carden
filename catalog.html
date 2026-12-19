@@ -43,7 +43,12 @@
       a.href = "product.html?p=" + encodeURIComponent(product.handle);
       a.dataset.type = product.productType || "";
       const img = document.createElement("img");
-      img.src = product.images[0] ? product.images[0].src : "";
+      if (product.images[0]) {
+        // Ask Shopify's image server for a tile-sized copy; the originals are huge and load slowly.
+        const url = new URL(product.images[0].src);
+        url.searchParams.set("width", "800");
+        img.src = url;
+      }
       img.alt = product.title;
       img.loading = "lazy";
       const name = document.createElement("h3");
