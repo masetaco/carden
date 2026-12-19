@@ -3,7 +3,8 @@
 // The token is meant to be public: it can only read products and make carts.
 const SHOP_DOMAIN = "t0qbhh-0n.myshopify.com";
 const STOREFRONT_TOKEN = "f8119398d112c7d30e5122280e4aed85";
-const COLLECTION_ID = "334088700041"; // "Starter Pack" collection in Shopify
+// The collection promoted on the home page. To promote a different one, paste its ID here (the number at the end of its Shopify admin URL).
+const COLLECTION_ID = "334088700041"; // "Starter Pack"
 
 // Shopify draws products inside its own boxes, so their look is set here, not in style.css.
 const font = { "font-family": "Helvetica, Arial, sans-serif" };

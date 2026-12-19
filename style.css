@@ -57,3 +57,24 @@ footer { padding: 3rem 2.5rem; font-size: 11px; border-top: 1px solid var(--line
   .label { width: 6.5rem; }
   details p { margin-left: .5rem; }
 }
+
+/* Catalog page, Palace-style: bold uppercase category tabs, then a tight grid of grey square tiles. */
+.catalog { padding: 1.5rem 1rem 4rem; }
+.tabs { display: flex; gap: 1rem; overflow-x: auto; margin-bottom: 1.2rem; padding: 0 .2rem; }
+.tabs button { flex-shrink: 0; padding: 0 0 2px; border: 0; background: none; cursor: pointer;
+  font: 700 16px Helvetica, Arial, sans-serif; text-transform: uppercase; color: #c4c4c4; }
+.tabs button:hover, .tabs button.active { color: var(--dark); }
+.tabs button.active { border-bottom: 2px solid var(--dark); }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.grid .note { grid-column: 1 / -1; }
+.tile { display: block; color: var(--dark); }
+.tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #f5f5f5; }
+.tile h3 { margin: .6rem 0 .2rem; font-size: 12px; font-weight: 700; text-transform: uppercase; line-height: 1.25; }
+.tile span { font-size: 12px; }
+/* Like Palace, the name and price only appear when you point at a tile (always shown on touch screens). */
+@media (hover: hover) {
+  .tile h3, .tile span { visibility: hidden; }
+  .tile:hover h3, .tile:hover span { visibility: visible; }
+}
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px)  { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }

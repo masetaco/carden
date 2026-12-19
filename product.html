@@ -12,14 +12,14 @@
   <header class="solid">
     <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
     <nav class="center">
-      <a href="/#shop">Catalog</a>
+      <a href="catalog.html">Catalog</a>
       <a href="/#about">About</a>
     </nav>
-    <nav><a href="/#shop">Shop</a></nav>
+    <nav><a href="catalog.html">Shop</a></nav>
   </header>
 
   <main class="product-page">
-    <a href="/#shop" class="back">← BACK TO SHOP</a>
+    <a href="catalog.html" class="back">← BACK TO CATALOG</a>
     <div id="product"><p class="note">Loading…</p></div>
   </main>
 
@@ -34,7 +34,7 @@
     // Ask Shopify for the product first, so a wrong or old link shows a clear message instead of a blank page.
     shopClient.product.fetchByHandle(handle || "").then(product => {
       if (!product) {
-        box.innerHTML = '<p class="note">This product isn\'t available. <a href="/#shop">See everything in the shop →</a></p>';
+        box.innerHTML = '<p class="note">This product isn\'t available. <a href="catalog.html">See the full catalog →</a></p>';
         return;
       }
       document.title = product.title + " — CARDEN™";

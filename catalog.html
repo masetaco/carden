@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog — CARDEN™</title>
+  <link rel="icon" href="images/carden-icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="solid">
+    <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
+    <nav class="center">
+      <a href="catalog.html">Catalog</a>
+      <a href="/#about">About</a>
+    </nav>
+    <nav><a href="catalog.html">Shop</a></nav>
+  </header>
+
+  <!-- Every product in the store, Palace-style: category tabs on top, a tight grid of grey tiles below. -->
+  <main class="catalog">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="grid" id="grid"><p class="note">Loading…</p></div>
+  </main>
+
+  <footer>© 2026 CARDEN. All rights reserved.</footer>
+
+  <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    const grid = document.getElementById("grid");
+    const tabs = document.getElementById("tabs");
+
+    function money(price) {
+      const amount = price.amount ?? price; // newer SDKs give { amount, currencyCode }, older ones a plain number
+      return "$" + Number(amount).toFixed(2).replace(/\.00$/, "");
+    }
+
+    // One tile: photo, and the name + price underneath. Built with DOM calls so product text can't break the page.
+    function tile(product) {
+      const a = document.createElement("a");
+      a.className = "tile";
+      a.href = "product.html?p=" + encodeURIComponent(product.handle);
+      a.dataset.type = product.productType || "";
+      const img = document.createElement("img");
+      img.src = product.images[0] ? product.images[0].src : "";
+      img.alt = product.title;
+      img.loading = "lazy";
+      const name = document.createElement("h3");
+      name.textContent = product.title;
+      const price = document.createElement("span");
+      price.textContent = product.availableForSale ? money(product.variants[0].price) : "Sold Out";
+      a.append(img, name, price);
+      return a;
+    }
+
+    // Show only tiles of one category ("" = all) and underline its tab.
+    function show(type) {
+      for (const t of grid.children) t.hidden = type !== "" && t.dataset.type !== type;
+      for (const b of tabs.children) b.classList.toggle("active", b.dataset.type === type);
+    }
+
+    // shortcut: loads the first 250 products in one go; add paging if the store ever has more.
+    shopClient.product.fetchAll(250).then(products => {
+      grid.innerHTML = "";
+      if (!products.length) { grid.innerHTML = '<p class="note">Nothing here yet. Check back soon.</p>'; return; }
+      products.forEach(p => grid.append(tile(p)));
+
+      // Tabs come from each product's "Product type" in Shopify (Hoodies, Pants, Tees…).
+      const types = [...new Set(products.map(p => p.productType).filter(Boolean))].sort();
+      for (const [label, type] of [["All", ""], ...types.map(t => [t, t])]) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.dataset.type = type;
+        b.onclick = () => show(type);
+        tabs.append(b);
+      }
+      show("");
+    }).catch(() => {
+      grid.innerHTML = '<p class="note">Couldn\'t reach the shop. Please refresh the page.</p>';
+    });
+
+    // The cart button and drawer, same as on the other pages.
+    shopUI.then(ui => ui.createComponent("cart", { options: cartOptions }));
+  </script>
+</body>
+</html>
