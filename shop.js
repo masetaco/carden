@@ -13,7 +13,9 @@ const pillButton = {
   ":hover": { "background-color": "#555" }
 };
 // The header cart icon: open Shopify's cart drawer, and show how many items are in it.
-function openCart() {
+function openCart(evt) {
+  // Stop the click here, or Shopify sees it as a click outside the cart and closes it again straight away.
+  evt.stopPropagation();
   shopUI.then(ui => ui.components.cart[0] && ui.components.cart[0].open());
 }
 function showCartCount(cart) {
