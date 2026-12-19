@@ -84,15 +84,18 @@
           options: {
             product: {
               // Clicking anywhere on a product opens its full view (photos, description, sizes) in a popup.
-              isButton: true,
               buttonDestination: "modal",
+              DOMEvents: {
+                "click .shopify-buy__product-img-wrapper": function () { this.openModal(); },
+                "click .shopify-buy__product__title": function () { this.openModal(); }
+              },
               contents: { description: false, options: false },
               text: { button: "View" },
               styles: {
                 // 3 products per row on wide screens, like WTAPS.
                 product: { "@media (min-width: 601px)": { "max-width": "calc(33.333% - 20px)", "margin-left": "20px", "margin-bottom": "50px" } },
-                img: { "background-color": "#f0f0f0" },
-                title: { ...font, "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
+                img: { "background-color": "#f0f0f0", "cursor": "pointer" },
+                title: { ...font, "cursor": "pointer", "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
                 price: { ...font, "font-size": "11px", "color": "#121212" },
                 button: pillButton
               }
