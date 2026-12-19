@@ -83,15 +83,28 @@
           node: document.getElementById("products"),
           options: {
             product: {
-              buttonDestination: "cart",
-              contents: { description: false },
-              text: { button: "Add to cart" },
+              // Clicking anywhere on a product opens its full view (photos, description, sizes) in a popup.
+              isButton: true,
+              buttonDestination: "modal",
+              contents: { description: false, options: false },
+              text: { button: "View" },
               styles: {
                 // 3 products per row on wide screens, like WTAPS.
                 product: { "@media (min-width: 601px)": { "max-width": "calc(33.333% - 20px)", "margin-left": "20px", "margin-bottom": "50px" } },
                 img: { "background-color": "#f0f0f0" },
                 title: { ...font, "font-size": "11px", "font-weight": "normal", "text-transform": "uppercase", "color": "#121212" },
                 price: { ...font, "font-size": "11px", "color": "#121212" },
+                button: pillButton
+              }
+            },
+            // The popup product view: photo carousel, description, options and Add to cart.
+            modalProduct: {
+              contents: { img: false, imgWithCarousel: true, description: true },
+              text: { button: "Add to cart" },
+              styles: {
+                title: { ...font, "text-transform": "uppercase", "color": "#121212" },
+                price: { ...font, "color": "#121212" },
+                description: { ...font, "font-size": "13px", "color": "rgba(18,18,18,.75)" },
                 button: pillButton
               }
             },
