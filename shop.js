@@ -12,9 +12,22 @@ const pillButton = {
   ...font, "background-color": "#121212", "border-radius": "999px", "font-size": "12px",
   ":hover": { "background-color": "#555" }
 };
-// The cart drawer and its floating button look the same on every page.
+// The header cart icon: open Shopify's cart drawer, and show how many items are in it.
+function openCart() {
+  shopUI.then(ui => ui.components.cart[0] && ui.components.cart[0].open());
+}
+function showCartCount(cart) {
+  const n = cart.model ? cart.model.lineItems.reduce((sum, item) => sum + item.quantity, 0) : 0;
+  for (const el of document.querySelectorAll(".cart-count")) { el.textContent = n; el.hidden = n === 0; }
+}
+
+// The cart drawer looks the same on every page. (Its floating button is hidden in style.css; the header icon replaces it.)
 const cartOptions = {
-  cart: { popup: false, styles: { button: pillButton }, text: { title: "Cart", button: "Checkout" } },
+  cart: {
+    popup: false, styles: { button: pillButton }, text: { title: "Cart", button: "Checkout" },
+    // Every time the cart redraws (item added, removed, quantity changed), update the number on the header icon.
+    events: { afterRender: showCartCount }
+  },
   toggle: { styles: { toggle: pillButton } }
 };
 

@@ -80,3 +80,11 @@ footer { padding: 3rem 2.5rem; font-size: 11px; border-top: 1px solid var(--line
 }
 @media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px)  { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+/* Header cart icon (replaces Shopify's floating cart button, which is hidden). */
+.shopify-buy-frame--toggle { display: none !important; }
+.cart-btn { position: relative; display: flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.cart-btn:hover { opacity: .6; }
+.cart-count { position: absolute; top: -6px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  background: var(--dark); color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
+header:not(.solid) .cart-count { background: #fff; color: var(--dark); } /* white badge over the dark home photo */
