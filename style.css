@@ -52,7 +52,7 @@ footer { padding: 3rem 2.5rem; font-size: 11px; border-top: 1px solid var(--line
 @media (max-width: 600px) {
   /* Phones: logo, then Catalog / About, then the cart, all on one row. */
   header { padding: 1.2rem; grid-template-columns: auto 1fr auto; gap: 1rem; }
-  header nav { gap: 1rem; }
+  header nav { gap: .8rem; font-size: 12px; }
   .logo img { height: 18px; }
   .caption { left: 1.2rem; }
   main { padding: 2rem 1.2rem; }
@@ -90,3 +90,12 @@ footer { padding: 3rem 2.5rem; font-size: 11px; border-top: 1px solid var(--line
 .cart-count { position: absolute; top: -6px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
   background: var(--dark); color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
 header:not(.solid) .cart-count { background: #fff; color: var(--dark); } /* white badge over the dark home photo */
+
+/* Collections page: a block per collection — name, a row of pieces, then a full-width "View collection" box. */
+.collection { margin-bottom: 4rem; }
+.collection h2, .collection-title { margin: 0 0 1rem; font-size: 22px; font-weight: 700; text-transform: uppercase; color: var(--dark); }
+.grid.preview { grid-template-columns: repeat(4, 1fr); }
+.view-collection { display: block; margin-top: 1.5rem; padding: 1.1rem; border: 2px solid var(--dark); text-align: center;
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); }
+.view-collection:hover { background: var(--dark); color: #fff; }
+@media (max-width: 600px) { .grid.preview { grid-template-columns: repeat(2, 1fr); } }

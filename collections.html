@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections — CARDEN™</title>
+  <link rel="icon" href="images/carden-icon.svg">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="solid">
+    <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
+    <nav class="center">
+      <a href="catalog.html">Catalog</a>
+      <a href="collections.html">Collections</a>
+      <a href="/#about">About</a>
+    </nav>
+    <nav><button class="cart-btn" aria-label="Open cart" onclick="openCart()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M1.5 2.5H4.2L7.4 15.5H18.5M5 5.5H21.5L20 12.5H6.7M5.9 9H20.8M11 5.5L11.5 12.5M16 5.5L15.6 12.5"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></g></svg><span class="cart-count" hidden></span></button></nav>
+  </header>
+
+  <!-- Each collection: its name, a few pieces, then a box that opens the whole collection in the catalog. -->
+  <main class="catalog" id="collections"><p class="note">Loading…</p></main>
+
+  <footer>© 2026 CARDEN. All rights reserved.</footer>
+
+  <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+  <script src="shop.js?v=5"></script>
+  <script>
+    const PREVIEW = 4; // how many pieces to show under each collection name
+    const box = document.getElementById("collections");
+
+    // Only collections published to the Buy Button channel in Shopify show up here.
+    shopClient.collection.fetchAllWithProducts({ first: 50, productsFirst: PREVIEW }).then(collections => {
+      box.innerHTML = "";
+      collections = collections.filter(c => c.products.length); // skip empty collections
+      if (!collections.length) { box.innerHTML = '<p class="note">No collections yet. Check back soon.</p>'; return; }
+      for (const col of collections) {
+        const section = document.createElement("section");
+        section.className = "collection";
+        const name = document.createElement("h2");
+        name.textContent = col.title;
+        const grid = document.createElement("div");
+        grid.className = "grid preview";
+        col.products.forEach(p => grid.append(tile(p)));
+        const more = document.createElement("a");
+        more.className = "view-collection";
+        more.href = "catalog.html?c=" + encodeURIComponent(col.handle);
+        more.textContent = "View collection →";
+        section.append(name, grid, more);
+        box.append(section);
+      }
+    }).catch(() => {
+      box.innerHTML = '<p class="note">Couldn\'t reach the shop. Please refresh the page.</p>';
+    });
+
+    shopUI.then(ui => ui.createComponent("cart", { options: cartOptions }));
+  </script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CARDEN™ Official Website</title>
   <link rel="icon" href="images/carden-icon.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <!-- One page for every product: product.html?p=<handle> loads that product from Shopify. -->
@@ -13,6 +13,7 @@
     <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
     <nav class="center">
       <a href="catalog.html">Catalog</a>
+      <a href="collections.html">Collections</a>
       <a href="/#about">About</a>
     </nav>
     <nav><button class="cart-btn" aria-label="Open cart" onclick="openCart()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M1.5 2.5H4.2L7.4 15.5H18.5M5 5.5H21.5L20 12.5H6.7M5.9 9H20.8M11 5.5L11.5 12.5M16 5.5L15.6 12.5"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></g></svg><span class="cart-count" hidden></span></button></nav>
@@ -26,7 +27,7 @@
   <footer>© 2026 CARDEN. All rights reserved.</footer>
 
   <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
-  <script src="shop.js?v=4"></script>
+  <script src="shop.js?v=5"></script>
   <script>
     const handle = new URLSearchParams(location.search).get("p");
     const box = document.getElementById("product");

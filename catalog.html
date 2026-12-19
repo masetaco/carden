@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catalog — CARDEN™</title>
   <link rel="icon" href="images/carden-icon.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="solid">
     <a href="/" class="logo"><img src="images/carden-wordmark.svg" alt="CARDEN"></a>
     <nav class="center">
       <a href="catalog.html">Catalog</a>
+      <a href="collections.html">Collections</a>
       <a href="/#about">About</a>
     </nav>
     <nav><button class="cart-btn" aria-label="Open cart" onclick="openCart()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M1.5 2.5H4.2L7.4 15.5H18.5M5 5.5H21.5L20 12.5H6.7M5.9 9H20.8M11 5.5L11.5 12.5M16 5.5L15.6 12.5"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></g></svg><span class="cart-count" hidden></span></button></nav>
@@ -19,6 +20,7 @@
 
   <!-- Every product in the store, Palace-style: category tabs on top, a tight grid of grey tiles below. -->
   <main class="catalog">
+    <h1 class="collection-title" id="collection-title" hidden></h1>
     <nav class="tabs" id="tabs"></nav>
     <div class="grid" id="grid"><p class="note">Loading…</p></div>
   </main>
@@ -26,41 +28,10 @@
   <footer>© 2026 CARDEN. All rights reserved.</footer>
 
   <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
-  <script src="shop.js?v=4"></script>
+  <script src="shop.js?v=5"></script>
   <script>
     const grid = document.getElementById("grid");
     const tabs = document.getElementById("tabs");
-
-    function money(price) {
-      const amount = price.amount ?? price; // newer SDKs give { amount, currencyCode }, older ones a plain number
-      return "$" + Number(amount).toFixed(2).replace(/\.00$/, "");
-    }
-
-    // One tile: photo, and the name + price underneath. Built with DOM calls so product text can't break the page.
-    function tile(product) {
-      const a = document.createElement("a");
-      a.className = "tile";
-      a.href = "product.html?p=" + encodeURIComponent(product.handle);
-      a.dataset.type = product.productType || "";
-      const img = document.createElement("img");
-      if (product.images[0]) {
-        // Ask Shopify's image server for a tile-sized copy; the originals are huge and load slowly.
-        const url = new URL(product.images[0].src);
-        url.searchParams.set("width", "800");
-        img.src = url;
-      }
-      img.alt = product.title;
-      img.loading = "lazy";
-      const name = document.createElement("h3");
-      name.textContent = product.title;
-      const price = document.createElement("span");
-      price.textContent = product.availableForSale ? money(product.variants[0].price) : "Sold Out";
-      const photo = document.createElement("div"); // grey square behind the photo
-      photo.className = "photo";
-      photo.append(img);
-      a.append(photo, name, price);
-      return a;
-    }
 
     // Show only tiles of one category ("" = all) and underline its tab.
     function show(type) {
@@ -68,8 +39,20 @@
       for (const b of tabs.children) b.classList.toggle("active", b.dataset.type === type);
     }
 
+    // catalog.html shows every product; catalog.html?c=<collection handle> shows just that collection.
+    const collectionHandle = new URLSearchParams(location.search).get("c");
     // shortcut: loads the first 250 products in one go; add paging if the store ever has more.
-    shopClient.product.fetchAll(250).then(products => {
+    const load = collectionHandle
+      ? shopClient.collection.fetchAllWithProducts({ first: 50, productsFirst: 250 }).then(all => {
+          const col = all.find(c => c.handle === collectionHandle);
+          if (!col) return [];
+          document.getElementById("collection-title").textContent = col.title;
+          document.getElementById("collection-title").hidden = false;
+          document.title = col.title + " — CARDEN™";
+          return col.products;
+        })
+      : shopClient.product.fetchAll(250);
+    load.then(products => {
       grid.innerHTML = "";
       if (!products.length) { grid.innerHTML = '<p class="note">Nothing here yet. Check back soon.</p>'; return; }
       products.forEach(p => grid.append(tile(p)));
