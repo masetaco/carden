@@ -85,10 +85,6 @@
             product: {
               // Clicking anywhere on a product opens its full view (photos, description, sizes) in a popup.
               buttonDestination: "modal",
-              DOMEvents: {
-                "click .shopify-buy__product-img-wrapper": function () { this.openModal(); },
-                "click .shopify-buy__product__title": function () { this.openModal(); }
-              },
               contents: { description: false, options: false },
               text: { button: "View" },
               styles: {
@@ -114,6 +110,13 @@
             cart: { popup: false, styles: { button: pillButton }, text: { title: "Cart", button: "Checkout" } },
             toggle: { styles: { toggle: pillButton } }
           }
+        }).then(() => {
+          // Clicking a product's photo or name presses its "View" button, so the whole card opens the popup.
+          const grid = document.querySelector('iframe[name^="frame-productSet"]').contentDocument;
+          grid.addEventListener("click", e => {
+            const hit = e.target.closest(".shopify-buy__product-img-wrapper, .shopify-buy__product__title");
+            if (hit) hit.closest(".shopify-buy__product").querySelector(".shopify-buy__btn").click();
+          });
         });
       });
     }
